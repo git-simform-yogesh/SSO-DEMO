@@ -18,12 +18,12 @@ public sealed class AuthorizationCatalogOptions
     /// <summary>
     /// Gets or sets the internal roles.
     /// </summary>
-    public IList<AuthorizationRoleOptions> Roles { get; set; } = [];
+    public IList<AuthorizationRoleOptions> Roles { get; set; } = new System.Collections.Generic.List<AuthorizationRoleOptions>();
 
     /// <summary>
     /// Gets or sets the internal users.
     /// </summary>
-    public IList<AuthorizationUserOptions> Users { get; set; } = [];
+    public IList<AuthorizationUserOptions> Users { get; set; } = new System.Collections.Generic.List<AuthorizationUserOptions>();
 }
 
 /// <summary>
@@ -39,7 +39,7 @@ public sealed class AuthorizationRoleOptions
     /// <summary>
     /// Gets or sets the claims assigned to the role.
     /// </summary>
-    public IList<string> Claims { get; set; } = [];
+    public IList<string> Claims { get; set; } = new System.Collections.Generic.List<string>();
 }
 
 /// <summary>
@@ -70,5 +70,5 @@ public sealed class AuthorizationUserOptions
     /// <summary>
     /// Gets or sets the admin-managed internal roles.
     /// </summary>
-    public IList<string> Roles { get; set; } = [];
+    public IList<string> Roles { get; set; } = new System.Collections.Generic.List<string>();
 }

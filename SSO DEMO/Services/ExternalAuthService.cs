@@ -56,7 +56,7 @@ public sealed class ExternalAuthService : IExternalAuthService
 
         var resolvedRoles = matchedUser.Roles.Count > 0
             ? matchedUser.Roles.Distinct(StringComparer.OrdinalIgnoreCase).ToArray()
-            : [catalog.DefaultRole];
+            : new[] { catalog.DefaultRole };
 
         var claims = catalog.Roles
             .Where(role => resolvedRoles.Contains(role.Name, StringComparer.OrdinalIgnoreCase))
