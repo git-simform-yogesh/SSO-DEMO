@@ -1,0 +1,85 @@
+﻿@model HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-panel">
+    <div>
+        <p class="eyebrow">Authenticated Home</p>
+        <h1>Welcome to the SSO home page.</h1>
+        <p class="hero-copy">
+            You are signed in with Microsoft. Use the links below to continue into SLA, Teams, SharePoint, or Outlook without another Microsoft prompt in the same browser session.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="@Model.SlaAppUrl">Go to SLA App</a>
+            <a class="btn btn-outline-light btn-lg" href="@Model.TeamsUrl" target="_blank" rel="noopener">Teams</a>
+            <a class="btn btn-outline-light btn-lg" href="@Model.SharePointUrl" target="_blank" rel="noopener">SharePoint</a>
+            <a class="btn btn-outline-light btn-lg" href="@Model.OutlookUrl" target="_blank" rel="noopener">Outlook</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Home" asp-action="Admin">Test restricted page</a>
+        </div>
+    </div>
+    <div class="status-card">
+        <span class="status-label">Current session</span>
+        <h2>@Model.DisplayName</h2>
+        <p class="session-email">@Model.Email</p>
+        <p class="session-state success">Authenticated through Microsoft and enriched with internal claims.</p>
+    </div>
+</section>
+
+<section class="grid-panels">
+    <article class="info-card">
+        <h3>Next step</h3>
+        <ul>
+            <li>The Home page is protected with Authorize</li>
+            <li>Unauthenticated requests are redirected to Microsoft login</li>
+            <li>The app links use standard anchor redirects</li>
+            <li>SSO continues through the existing Microsoft session</li>
+        </ul>
+    </article>
+
+    <article class="info-card">
+        <h3>Microsoft apps</h3>
+        <div class="token-list">
+            <span>SLA</span>
+            <span>Teams</span>
+            <span>SharePoint</span>
+            <span>Outlook</span>
+        </div>
+        <p class="muted mt-3">If the browser already has your Microsoft session, these links open directly.</p>
+    </article>
+
+    <article class="info-card">
+        <h3>Resolved roles</h3>
+        @if (Model.Roles.Count == 0)
+        {
+            <p class="muted">No internal roles are active for the current session.</p>
+        }
+        else
+        {
+            <div class="token-list">
+                @foreach (var role in Model.Roles)
+                {
+                    <span>@role</span>
+                }
+            </div>
+        }
+    </article>
+
+    <article class="info-card">
+        <h3>Internal permissions</h3>
+        @if (Model.Permissions.Count == 0)
+        {
+            <p class="muted">Permissions are assigned after Microsoft authentication succeeds.</p>
+        }
+        else
+        {
+            <div class="token-list">
+                @foreach (var permission in Model.Permissions)
+                {
+                    <span>@permission</span>
+                }
+            </div>
+        }
+    </article>
+</section>

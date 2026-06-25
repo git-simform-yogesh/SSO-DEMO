@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<section class="content-card">
+    <p class="eyebrow text-dark">Access denied</p>
+    <h1>Your account is not authorized.</h1>
+    <p>
+        Microsoft successfully authenticated your identity, but this application could not match the sign-in to an active internal user record with approved access.
+    </p>
+    <p class="muted">
+        Contact your administrator to confirm that your email address is pre-registered and that the correct internal role has been assigned.
+    </p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Return to overview</a>
+</section>
